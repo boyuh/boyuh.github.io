@@ -19,7 +19,7 @@ redirect_from:
 
 <span class='anchor' id='about-me'></span>
 
-Hi! I'm Boyu Han (韩博宇). Now I am a third-year PhD. student in <a href="https://vipl.ict.ac.cn/en/index.html" style="text-decoration: none;">VIPL</a> research group of <a href="http://english.ict.cas.cn/" style="text-decoration: none;">Institute of Computing Technology, Chinese Academy of Sciences (ICT, CAS)</a>, supervised by Prof. <a href="https://qianqianxu010.github.io/" style="text-decoration: none;">Qianqian Xu (许倩倩)</a> (Professor at ICT, CAS) and <a href="https://qmhuang-ucas.github.io/" style="text-decoration: none;">Qingming Huang (黄庆明)</a> (IEEE Fellow). I have received the B.E. degree in the <a href="https://www.en.scse.uestc.edu.cn/" style="text-decoration: none;">SCSE</a> at the <a href="https://en.uestc.edu.cn/" style="text-decoration: none;">University of Electronic Science and Technology of China (UESTC)</a> in 2023. My research interests include machine learning and computer vision, with a particular focus on long-tailed learning and the unified framework of generation and understanding. I have authored or co-authored several academic papers in top-tier international conferences and journals, including NeurIPS, ICML, and TPAMI. If you are interested in my research, please email me at <a href="hanboyu23z@ict.ac.cn">hanboyu23z@ict.ac.cn</a>.
+Hi! I'm Boyu Han (韩博宇). Now I am a fourth-year PhD. student in <a href="https://vipl.ict.ac.cn/en/index.html" style="text-decoration: none;">VIPL</a> research group of <a href="http://english.ict.cas.cn/" style="text-decoration: none;">Institute of Computing Technology, Chinese Academy of Sciences (ICT, CAS)</a>, supervised by Prof. <a href="https://qianqianxu010.github.io/" style="text-decoration: none;">Qianqian Xu (许倩倩)</a> (Professor at ICT, CAS) and <a href="https://qmhuang-ucas.github.io/" style="text-decoration: none;">Qingming Huang (黄庆明)</a> (IEEE Fellow). I have received the B.E. degree in the <a href="https://www.en.scse.uestc.edu.cn/" style="text-decoration: none;">SCSE</a> at the <a href="https://en.uestc.edu.cn/" style="text-decoration: none;">University of Electronic Science and Technology of China (UESTC)</a> in 2023. My research interests include machine learning and computer vision, with a particular focus on long-tailed learning and the unified framework of generation and understanding. I have authored or co-authored several academic papers in top-tier international conferences and journals, including NeurIPS, ICML, and TPAMI. If you are interested in my research, please email me at <a href="hanboyu23z@ict.ac.cn">hanboyu23z@ict.ac.cn</a>.
 
 <!-- I am also lucky to have opportunities to collaborate with [Zhiyong Yang (杨智勇)](https://joshuaas.github.io/) (Assistant Professor at UCAS) and [Yangbangyan Jiang (姜阳邦彦)](https://jiangyangby.github.io/) (Postdoc at UCAS). -->
 
@@ -246,13 +246,14 @@ Team: <a href="https://ferry-li.github.io/" style="text-decoration: none;">Feira
 # 📖 Academic Services
 Conferences
  - *NeurIPS*：PC Member (2024, 2025, 2026)
- - *ICLR*：PC Member (2025, 2026)
+ - *ICLR*：PC Member (2025, 2026, 2027)
  - *ICML*：PC Member (2025, 2026)
  - *CVPR*：PC Member (2026)
+ - *AAAI*：PC Member (2027) 
  - *ACM MM*：PC Member (2025, 2026) 
  - *IJCAI*：PC Member (2025) 
- - *AISTATS*：PC Member (2025, 2026) 
- - *ACM MM Asia*：PC Member (2025) 
+ - *AISTATS*：PC Member (2025, 2026, 2027) 
+ - *ACM MM Asia*：PC Member (2025, 2026) 
  - *IJCNN*：PC Member (2027) 
  
 Journals
