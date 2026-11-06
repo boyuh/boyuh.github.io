@@ -25,9 +25,12 @@ Hi! I'm Boyu Han (韩博宇). Now I am a fourth-year PhD. student in <a href="ht
 
 # 🔥 News
 
-- *2026.06*: &nbsp;🎉🎉🎉 Our team (MR-CAS) won the <a href="https://varworkshop.github.io/challenges/" style="text-decoration: none;">1st place</a> in <a href="https://varworkshop.github.io/" style="text-decoration: none;">CVPR 2026 Competition for Fine-grained Video Understanding (AI Coach Challenge, Cooking Track)</a>!
-- *2026.05*: &nbsp;🎉🎉🎉 Our team (MR-CAS) won the <a href="https://www.codabench.org/competitions/2613/#/results-tab" style="text-decoration: none;">1st place</a> in <a href="https://egovis.github.io/cvpr26/" style="text-decoration: none;">CVPR 2026 Competition for Fine-grained Video Understanding (EgoVis HoloAssist Challenges, Mistake Detection Track)</a>!
-- *2026.05*: &nbsp;🎉🎉🎉 I have been recognized as an ICML 2026 Silver Reviewer!
+- *2026.11*: &nbsp;🎉🎉🎉 One paper accepted to TPAMI, thanks to all co-authors!
+- *2026.11*: &nbsp;🎉🎉🎉 I released <a href="https://github.com/boyuh/Awesome-Jev" style="text-decoration: none;">Awesome-Jev</a>, a curated list of papers and tools for Jev-style decision models. Follow and star ⭐ the repository. The survey paper is coming soon!
+- *2026.10*: &nbsp;🎉🎉🎉 I was selected for the China Association for Science and Technology Young Scientific and Technological Talent Development Program (Doctoral Students)!
+- *2026.06*: &nbsp;🎉 Our team (MR-CAS) won the <a href="https://varworkshop.github.io/challenges/" style="text-decoration: none;">1st place</a> in <a href="https://varworkshop.github.io/" style="text-decoration: none;">CVPR 2026 Competition for Fine-grained Video Understanding (AI Coach Challenge, Cooking Track)</a>!
+- *2026.05*: &nbsp;🎉 Our team (MR-CAS) won the <a href="https://www.codabench.org/competitions/2613/#/results-tab" style="text-decoration: none;">1st place</a> in <a href="https://egovis.github.io/cvpr26/" style="text-decoration: none;">CVPR 2026 Competition for Fine-grained Video Understanding (EgoVis HoloAssist Challenges, Mistake Detection Track)</a>!
+- *2026.05*: &nbsp;🎉 I have been recognized as an ICML 2026 Silver Reviewer!
 - *2026.02*: &nbsp;🎉 One paper accepted to <a href="https://cvpr.thecvf.com/Conferences/2026" style="text-decoration: none;">CVPR 2026</a>, thanks to all co-authors!
 - *2026.01*: &nbsp;🎉 I received the Director Excellence Award of <a href="http://english.ict.cas.cn/" style="text-decoration: none;">ICT, CAS</a>!
 - *2025.09*: &nbsp;🎉 One paper accepted to <a href="https://neurips.cc/Conferences/2025" style="text-decoration: none;">NeurIPS 2025</a>, thanks to all co-authors!
@@ -41,6 +44,45 @@ Hi! I'm Boyu Han (韩博宇). Now I am a fourth-year PhD. student in <a href="ht
 
 
 # 📝 Publications 
+
+## Survey Papers
+
+<div class='paper-box'>
+<div class='paper-box-text' style="max-width:100%; padding-left:0;" markdown="1">
+
+**<font size=4>A Survey of Jev-Style Decision Models: Foundations, Architectures, and Applications</font>**
+
+*The survey paper will be available soon. Stay tuned!*
+
+<a href="https://github.com/boyuh/Awesome-Jev"
+   style="padding:2px; border:1px solid #aaa; border-radius:4px; text-decoration:none; display:inline-block; width:8ch; text-align:center; box-sizing:border-box;">
+   Awesome
+</a>
+</div>
+</div>
+
+## Research Papers
+
+<div class='paper-box'><div class='paper-box-image'><div><div class="badge">TPAMI 2026</div><img src='images/TPAMI_AUCGR.png' alt="sym" width="100%"></div></div>
+<div class='paper-box-text' markdown="1">
+
+**<font size=4>When AUC Meets Generative Reconstruction: A Unified Principle for Balanced Visual Representation Learning</font>**
+
+**Boyu Han**, <a href="https://qianqianxu010.github.io/" style="text-decoration: none;">Qianqian Xu</a><sup>\*</sup>, <a href="https://statusrank.github.io/" style="text-decoration: none;">Shilong Bao</a>, <a href="https://joshuaas.github.io/" style="text-decoration: none;">Zhiyong Yang</a>, <a href="https://qmhuang-ucas.github.io/" style="text-decoration: none;">Qingming Huang</a><sup>\*</sup>
+
+IEEE Transactions on Pattern Analysis and Machine Intelligence (**TPAMI**) 2026
+
+<a href="https://boyuh.github.io/"
+   style="padding:2px; border:1px solid #aaa; border-radius:4px; text-decoration:none; display:inline-block; width:8ch; text-align:center; box-sizing:border-box;">
+   Paper
+</a>
+<a href="https://boyuh.github.io/"
+   style="padding:2px; border:1px solid #aaa; border-radius:4px; text-decoration:none; display:inline-block; width:8ch; text-align:center; box-sizing:border-box;">
+   Code
+</a>
+</div>
+</div>
+
 <div class='paper-box'><div class='paper-box-image'><div><div class="badge">CVPR 2026</div><img src='images/CVPR2026_DCR.png' alt="sym" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
 
@@ -262,12 +304,14 @@ Journals
  - *ACM Transactions on Multimedia Computing, Communications and Applications (TOMM)*: Reviewer
  - *Transactions on Machine Learning Research (TMLR)*: Reviewer
  - *Multimedia Systems*: Reviewer
+ - *Neural Networks*: Reviewer
  
 # 💬 Invited Talks
 - *2026.01*: &nbsp; TechBeat Talk of NeurIPS 2025. [\[Video\]](https://www.techbeat.net/talk-info?id=1022)
 - *2025.10*: &nbsp; Graduate Student Academic Forum of the Journal of Image and Graphics (JIG) Talk of NeurIPS 2024. **(Distinguished Presentation🏆)** [\[Video\]](https://www.bilibili.com/video/BV1hXxrzJEL1/?spm_id_from=333.337.search-card.all.click&vd_source=0f20a1f21f20a5634908f1acbb31017a)
 
 # 🎖 Honors and Awards
+- **China Association for Science and Technology (CAST) Young Scientific and Technological Talent Development Program** (Doctoral Students) (中国科协青年科技人才培育工程-博士生专项), 2026
 - **Merit Student** of University of Chinese Academy of Sciences (中国科学院大学三好学生), 2026
 - **Director Excellence Award** of the Institute of Computing Technology, Chinese Academy of Sciences (中国科学院计算技术研究所所长优秀奖), 2026
 - **Outstanding Graduate** of Sichuan Province (四川省优秀毕业生), 2023
