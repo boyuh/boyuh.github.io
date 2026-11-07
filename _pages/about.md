@@ -55,7 +55,7 @@ Hi! I'm Boyu Han (韩博宇). Now I am a fourth-year PhD. student in <a href="ht
 *The survey paper will be available soon. Stay tuned!*
 
 <a href="https://github.com/boyuh/Awesome-Jev"
-   style="padding:2px; border:1px solid #aaa; border-radius:4px; text-decoration:none; display:inline-block; width:8ch; text-align:center; box-sizing:border-box;">
+   style="padding:4px 12px; border:1px solid #aaa; border-radius:4px; text-decoration:none; display:inline-block; min-width:10ch; text-align:center; box-sizing:border-box; white-space:nowrap;">
    Awesome
 </a>
 </div>
