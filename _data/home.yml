@@ -1,0 +1,81 @@
+en:
+  skip: Skip to content
+  home: Boyu Han home
+  navigation: Main
+  menu: Menu
+  short_bio: PhD student · ICT, CAS
+  appearance: Appearance
+  light: Light
+  dark: Dark
+  system: Follow system
+  email: Email
+  scholar: Google Scholar
+  news: News
+  show: Show all
+  collapse: Show less
+  publications: Publications
+  filter: Filter publications
+  all: All
+  research: Research
+  survey: Surveys
+  preprint: Preprints
+  corresponding: Corresponding author
+  enlarge: Enlarge figure for
+  figure: Figure from
+  close: Close figure
+  competitions: Competitions
+  service: Academic Services
+  committee: Conferences
+  reviewer: Journals
+  talks: Invited Talks
+  watch: Video
+  awards: Honors and Awards
+  education: Educations
+  top: Back to top
+
+zh-CN:
+  skip: 跳至正文
+  home: 韩博宇的个人主页
+  navigation: 主导航
+  menu: 菜单
+  bio: 中国科学院计算技术研究所博士生
+  short_bio: 中科院计算所博士生
+  location: 中国，北京
+  appearance: 外观
+  light: 浅色
+  dark: 深色
+  system: 跟随系统
+  email: 邮箱
+  scholar: 谷歌学术
+  news: 最新动态
+  show: 展开全部
+  collapse: 收起
+  publications: 论文
+  filter: 按论文类型筛选
+  all: 全部
+  research: 研究论文
+  survey: 综述
+  preprint: 预印本
+  corresponding: 通讯作者
+  enlarge: 放大论文配图
+  figure: 论文配图
+  close: 关闭大图
+  competitions: 学术竞赛
+  service: 学术服务
+  committee: 会议
+  reviewer: 期刊
+  talks: 受邀报告
+  watch: 观看视频
+  awards: 荣誉与奖励
+  education: 教育经历
+  top: 返回顶部
+  resources:
+    Paper: 论文
+    Code: 代码
+    Poster: 海报
+    Video: 视频
+    Project: 项目主页
+    Website: 赛事官网
+    Leaderboard: 排行榜
+    Technical Report: 技术报告
+    Technical Report & Workshop Paper: 技术报告与研讨会论文

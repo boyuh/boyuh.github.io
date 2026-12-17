@@ -1,0 +1,13 @@
+<div class="resources">
+  {% for link in include.links %}
+  {% assign key = link[0] %}
+  {% assign label = t.resources[key] | default: key | escape %}
+  {% capture resource %}{% include home/resource-icon.svg type=key %}{{ label }}{% endcapture %}
+  {% if link[1] %}
+  <a href="{{ link[1] | escape }}"{% if key == 'Paper' %} class="paper-link"{% endif %}
+     aria-label="{% if zh %}{{ label }} · {{ include.title | escape }}{% else %}{{ label }} for {{ include.title | escape }}{% endif %}">{{ resource }}</a>
+  {% else %}
+  <span aria-disabled="true">{{ resource }}</span>
+  {% endif %}
+  {% endfor %}
+</div>

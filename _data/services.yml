@@ -1,0 +1,19 @@
+conferences:
+  NeurIPS: "2024, 2025, 2026"
+  ICLR: "2025, 2026, 2027"
+  ICML: "2025, 2026, 2027"
+  CVPR: "2026"
+  AAAI: "2027"
+  ACM MM: "2025, 2026"
+  IJCAI: "2025"
+  AISTATS: "2025, 2026, 2027"
+  ACM MM Asia: "2025, 2026"
+  IJCNN: "2027"
+
+journals:
+  - IEEE Transactions on Multimedia (T-MM)
+  - IEEE Transactions on Circuits and Systems for Video Technology (T-CSVT)
+  - ACM Transactions on Multimedia Computing, Communications and Applications (TOMM)
+  - Transactions on Machine Learning Research (TMLR)
+  - Multimedia Systems
+  - Neural Networks

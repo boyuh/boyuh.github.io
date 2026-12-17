@@ -1,0 +1,93 @@
+{% assign t = site.data.home[page.lang] %}
+{% assign author = site.author %}
+{% assign bio = t.bio | default: author.bio %}
+{% assign location = t.location | default: author.location %}
+{% if page.lang == 'zh-CN' %}{% assign zh = true %}{% endif %}
+<!doctype html>
+<html lang="{{ page.lang }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="description" content="{{ page.excerpt | escape }}">
+    {% include seo.html %}
+    <meta property="og:image" content="{{ site.author.avatar | absolute_url }}">
+    <link rel="alternate" hreflang="en" href="{{ '/' | absolute_url }}">
+    <link rel="alternate" hreflang="zh-CN" href="{{ '/zh.html' | absolute_url }}">
+    <link rel="icon" href="images/favicon-32x32.png">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+    <script>
+      try {
+        const choice = localStorage.getItem('appearance');
+        if (choice === 'light' || choice === 'dark') document.documentElement.dataset.appearance = choice;
+      } catch (_) {}
+    </script>
+    <link rel="stylesheet" href="assets/css/home.css">
+    <script defer src="assets/js/home.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{{ t.skip }}</a>
+    <header class="topbar">
+      <div class="wrap toolbar">
+        <a class="signature" href="#about-me" aria-label="{{ t.home }}">
+          {% include home/signature.svg %}
+        </a>
+        {% include home/profile-bar.html %}
+        <div class="preferences">
+          <a class="language" {% if zh %}href="index.html" lang="en" hreflang="en" aria-label="Switch to English"{% else %}href="zh.html" lang="zh-CN" hreflang="zh-CN" aria-label="切换到中文"{% endif %}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.4" ry="9.5"/><path d="M2.5 12h19"/></svg>
+            {% if zh %}EN{% else %}中文{% endif %}
+          </a>
+          <div class="appearance" role="group" aria-label="{{ t.appearance }}" hidden>
+            <button type="button" data-mode="light" aria-label="{{ t.light }}" title="{{ t.light }}">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+            </button>
+            <button type="button" data-mode="dark" aria-label="{{ t.dark }}" title="{{ t.dark }}">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.9 13.3A9 9 0 0 1 10.7 3a9.15 9.15 0 1 0 10.2 10.3Z"/></svg>
+            </button>
+            <button type="button" data-mode="system" aria-label="{{ t.system }}" title="{{ t.system }}">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13.5" rx="2.5"/><path d="M12 17.5V21m-4 0h8"/></svg>
+            </button>
+          </div>
+        </div>
+        <button class="menu-toggle" type="button" aria-label="{{ t.menu }}" aria-expanded="false" aria-controls="page-menu" hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/><path d="M5 5L19 19M19 5L5 19"/></svg>
+        </button>
+        <div class="glass-nav" id="page-menu">
+          <nav id="site-nav" aria-label="{{ t.navigation }}">
+            {% for link in site.data.navigation.main %}
+            <a href="{{ link.url | remove_first: '/' }}">
+              {% include home/nav-icon.svg section=link.url %}
+              <span>{% if zh %}{{ link.title_zh | default: link.title }}{% else %}{{ link.title }}{% endif %}</span>
+              {% if link.url == '/#about-me' %}
+              <svg class="to-top" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="10.25" opacity=".16"/>
+                <circle class="reading-progress" cx="12" cy="12" r="10.25" pathLength="100" transform="rotate(-90 12 12)"/>
+                <path d="M12 17V7m-4 4 4-4 4 4"/>
+              </svg>
+              <span class="to-top">{{ t.top }}</span>
+              {% endif %}
+            </a>
+            {% endfor %}
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      {% include home/profile.html %}
+      {% include home/news.html %}
+      {% include home/publications.html %}
+      {% include home/competitions.html %}
+      {% include home/cv.html %}
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <span>&copy; 2023–{{ site.time | date: '%Y' }} {{ page.title }}</span>
+        <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
+      </div>
+    </footer>
+    {% if site.google_analytics_id %}{% include analytics.html %}{% endif %}
+  </body>
+</html>

@@ -1,0 +1,98 @@
+<section id="-academic-services" class="tint section" aria-labelledby="service-title">
+  <div class="wrap">
+    <h2 id="service-title">{{ t.service }}</h2>
+    <div class="columns service">
+      <div>
+        <h3>{{ t.committee }}</h3>
+        <ul lang="en">
+          {% for conference in site.data.services.conferences %}
+          <li>{{ conference[0] }}{% if zh %}<span lang="zh-CN">：程序委员（{{ conference[1] | replace: ', ', '、' }}）</span>{% else %}<span>：PC Member ({{ conference[1] }})</span>{% endif %}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div>
+        <h3>{{ t.reviewer }}</h3>
+        <ul lang="en">
+          {% for journal in site.data.services.journals %}
+          <li>{{ journal }}{% if zh %}<span lang="zh-CN">：审稿人</span>{% else %}<span>: Reviewer</span>{% endif %}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="-invited-talks" class="wrap section" aria-labelledby="talks-title">
+  <h2 id="talks-title">{{ t.talks }}</h2>
+  <ul class="dated talks">
+    <li>
+      <time datetime="2026-01">{% if zh %}2026年1月{% else %}2026.01{% endif %}</time>
+      {% if zh %}
+      <div><h3>TechBeat</h3><p>NeurIPS 2025 论文分享</p></div>
+      {% else %}
+      <div><h3>TechBeat Talk of NeurIPS 2025.</h3></div>
+      {% endif %}
+      <a href="https://www.techbeat.net/talk-info?id=1022">{{ t.watch }} <span aria-hidden="true">↗</span></a>
+    </li>
+    <li>
+      <time datetime="2025-10">{% if zh %}2025年10月{% else %}2025.10{% endif %}</time>
+      {% if zh %}
+      <div><h3>《中国图象图形学报》研究生学术论坛</h3><p>NeurIPS 2024 论文分享 · 优秀报告</p></div>
+      {% else %}
+      <div><h3>Graduate Student Academic Forum of the Journal of Image and Graphics (JIG) Talk of NeurIPS 2024.</h3> <p>(Distinguished Presentation🏆)</p></div>
+      {% endif %}
+      <a href="https://www.bilibili.com/video/BV1hXxrzJEL1/?spm_id_from=333.337.search-card.all.click&amp;vd_source=0f20a1f21f20a5634908f1acbb31017a">{{ t.watch }} <span aria-hidden="true">↗</span></a>
+    </li>
+  </ul>
+</section>
+
+<section id="-honors-and-awards" class="wrap section" aria-labelledby="awards-title">
+  <h2 id="awards-title">{{ t.awards }}</h2>
+  <ul class="dated awards">
+    {% for award in site.data.awards %}
+    <li>
+      <span>{{ award.year }}</span>
+      {% if zh %}
+      <div><strong>{{ award.title_zh | default: award.title }}</strong></div>
+      {% else %}
+      <div><strong>{{ award.title }}</strong>{{ award.detail }} <p lang="zh-CN">({{ award.title_zh }})</p></div>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section id="-educations" class="tint section" aria-labelledby="education-title">
+  <div class="wrap">
+    <h2 id="education-title">{{ t.education }}</h2>
+    <article class="school">
+      <img src="images/UCAS.png" width="76" height="76" alt="" loading="lazy">
+      <div>
+        {% if zh %}
+        <p class="venue">2023年9月至今 <span>·</span> 北京</p>
+        <h3>中国科学院大学</h3>
+        <p>中国科学院计算技术研究所 · 博士研究生</p>
+        <p>导师为许倩倩研究员</p>
+        {% else %}
+        <p class="venue">2023.09 - now, Ph.D. Student.</p>
+        <h3>Institute of Computing Technology, Chinese Academy of Sciences.</h3>
+        <p>University of Chinese Academy of Sciences, Beijing.</p>
+        {% endif %}
+      </div>
+    </article>
+    <article class="school">
+      <img src="images/UESTC.png" width="76" height="76" alt="" loading="lazy">
+      <div>
+        {% if zh %}
+        <p class="venue">2019年9月 – 2023年6月 <span>·</span> 四川成都</p>
+        <h3><a href="https://en.uestc.edu.cn/">电子科技大学</a></h3>
+        <p><a href="https://www.en.scse.uestc.edu.cn/">计算机科学与工程学院（网络空间安全学院）</a> · 工学学士</p>
+        {% else %}
+        <p class="venue">2019.09 - 2023.06, Undergraduate.</p>
+        <h3><a href="https://www.en.scse.uestc.edu.cn/">School of Computer Science and Engineering</a> (School of Cyber Security).</h3>
+        <p><a href="https://en.uestc.edu.cn/">University of Electronic Science and Technology of China</a>, Chengdu, Sichuan.</p>
+        {% endif %}
+      </div>
+    </article>
+  </div>
+</section>

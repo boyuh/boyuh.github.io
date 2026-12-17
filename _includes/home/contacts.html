@@ -1,0 +1,12 @@
+<a class="email" href="mailto:{{ author.email }}" title="{{ author.email }}" aria-label="{{ t.email }}">
+  <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2.25" y="4.5" width="19.5" height="15" rx="3"/><path d="m3.5 6 7.2 5.7a2 2 0 0 0 2.6 0L20.5 6"/></svg>
+  <span>{{ t.email }}</span>
+</a>
+<a href="{{ author.googlescholar }}" title="{{ t.scholar }}" aria-label="{{ t.scholar }}">
+  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m1 9 11-5.5L23 9l-11 5.5L1 9Z" fill="currentColor"/><path d="M5 11.5V17c4 3.5 10 3.5 14 0v-5.5M22.5 9.5v7"/></svg>
+  <span>{{ t.scholar }}</span>
+</a>
+<a href="https://github.com/{{ author.github }}" title="GitHub" aria-label="GitHub">
+  <span class="github" aria-hidden="true">&#xf09b;</span>
+  <span>GitHub</span>
+</a>

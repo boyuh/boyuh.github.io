@@ -1,0 +1,50 @@
+<section id="-publications" class="tint section" aria-labelledby="publications-title">
+  <div class="wrap">
+    {% assign categories = 'research,survey,preprint' | split: ',' %}
+    <div class="section-head">
+      <h2 id="publications-title">{{ t.publications }}</h2>
+      <div class="filters" role="group" aria-label="{{ t.filter }}" hidden>
+        <button type="button" data-filter="all" aria-pressed="true">{{ t.all }}</button>
+        {% for category in categories %}
+        <button type="button" data-filter="{{ category }}" aria-pressed="false">{{ t[category] }}</button>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="paper-list">
+      {% assign anchored_types = '' | split: ',' %}
+      {% for paper in site.data.publications %}
+        {% assign title = paper.title %}
+        {% assign venue = paper.venue %}
+        {% assign description = paper.description %}
+        {% if zh %}
+          {% assign venue = paper.venue_zh | default: venue %}
+          {% assign description = paper.description_zh | default: description %}
+        {% endif %}
+        <article class="paper" data-kind="{{ paper.type }}"{% unless anchored_types contains paper.type %} id="{{ paper.type }}-papers"{% endunless %}>
+          {% assign anchored_types = anchored_types | push: paper.type %}
+          {% if paper.image %}
+          <a class="figure" href="{{ paper.image | escape }}" aria-label="{{ t.enlarge }} {{ title | escape }}">
+            <img src="{{ paper.image | escape }}" alt="{{ t.figure }} {{ title | escape }}" loading="lazy" decoding="async">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5M7.5 10.5h6m-3-3v6"/></svg>
+          </a>
+          {% endif %}
+          <div>
+            <p class="venue">{{ venue | escape }}</p>
+            <h3 lang="en" translate="no">{{ title | escape }}</h3>
+            {% if paper.authors %}<p class="authors" lang="en">{% include home/authors.html names=paper.authors %}</p>{% endif %}
+            {% if paper.venue_name %}<p class="citation" lang="en">{{ paper.venue_name | escape }}</p>{% endif %}
+            {% if description %}<p class="description">{{ description | escape }}</p>{% endif %}
+            {% include home/resources.html links=paper.links title=title %}
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+    <p class="empty-papers" role="status" hidden></p>
+    <p class="note">* {{ t.corresponding }}</p>
+  </div>
+  <dialog id="figure-viewer" aria-labelledby="figure-title">
+    <form method="dialog"><button aria-label="{{ t.close }}" autofocus><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6 18 18M6 18 18 6"/></svg></button></form>
+    <img alt="">
+    <p id="figure-title" lang="en" translate="no"></p>
+  </dialog>
+</section>

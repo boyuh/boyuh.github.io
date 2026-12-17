@@ -1,0 +1,20 @@
+<section id="-competitions" class="wrap section" aria-labelledby="competitions-title">
+  <h2 id="competitions-title">{{ t.competitions }}</h2>
+  <div class="columns challenges">
+    {% for event in site.data.competitions %}
+    {% assign title = event.title %}
+    {% if zh %}{% assign title = event.title_zh | default: title %}{% endif %}
+    <article>
+      <h3>{{ title }}
+        <span class="venue">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12v5c0 4-2 7-6 7s-6-3-6-7V3Zm6 12v5m-4 1h8M6 5H2c0 5 2 7 5 7m11-7h4c0 5-2 7-5 7"/></svg>
+          {% if zh %}{{ event.place_zh | default: event.place }} · {{ event.venue }}{% else %}@ {{ event.venue }}, {{ event.place }}{% endif %}
+        </span>
+      </h3>
+      <p>{% if zh %}{{ event.track_zh | default: event.track }}{% else %}{{ event.track }}.{% endif %}</p>
+      <p class="authors">{% if zh %}{{ event.team_zh | default: event.team }} · {% else %}{{ event.team }}: {% endif %}{% include home/authors.html names=event.members %}</p>
+      {% include home/resources.html links=event.links title=title %}
+    </article>
+    {% endfor %}
+  </div>
+</section>

@@ -1,0 +1,28 @@
+<section id="about-me" class="profile" aria-labelledby="name">
+  <svg class="wave" viewBox="0 0 900 500" preserveAspectRatio="none" aria-hidden="true" fill="none">
+    {% for i in (0..27) %}
+    <path d="M0 {{ i | times: 3 | plus: 454 }} C360 {{ i | times: -8 | plus: 476 }} 470 {{ i | times: 11 | plus: 240 }} 900 {{ i | times: 9 | plus: 26 }}" />
+    {% endfor %}
+  </svg>
+  <div class="wrap intro">
+    <figure class="identity">
+      <div class="portrait">
+        <img src="{{ author.avatar | escape }}" alt="{{ page.title }}" width="3256" height="3256" fetchpriority="high">
+      </div>
+      <figcaption>
+        {{ bio }}<br>{{ location }}
+      </figcaption>
+    </figure>
+    <div class="bio">
+      {% if zh %}
+      <h1 id="name">韩博宇 <span lang="en">{{ author.name }}</span></h1>
+      {% else %}
+      <h1 id="name">{{ author.name }} <span lang="zh-CN">韩博宇</span></h1>
+      {% endif %}
+      {{ content }}
+      <div class="contacts">
+        {% include home/contacts.html %}
+      </div>
+    </div>
+  </div>
+</section>

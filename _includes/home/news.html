@@ -1,0 +1,17 @@
+<section id="-news" class="wrap section news" aria-labelledby="news-title">
+  <div class="section-head">
+    <h2 id="news-title">{{ t.news }}</h2>
+    <button class="more" type="button" aria-expanded="false" aria-controls="news-list" data-show="{{ t.show }}" data-collapse="{{ t.collapse }}" hidden>
+      <span>{{ t.show }}</span>
+      <svg aria-hidden="true" viewBox="0 0 20 20"><path d="m5 8 5 5 5-5"/></svg>
+    </button>
+  </div>
+  <ol id="news-list" class="timeline">
+    {% for item in site.data.news %}
+    <li>
+      <time datetime="{{ item.month }}">{% if zh %}{{ item.month | append: '-01' | date: '%Y年%-m月' }}{% else %}{{ item.month | replace: '-', '.' }}{% endif %}</time>
+      {% if zh %}{{ item.text_zh | default: item.text | markdownify }}{% else %}{{ item.text | markdownify }}{% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+</section>

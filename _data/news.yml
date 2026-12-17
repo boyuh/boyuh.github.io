@@ -1,0 +1,72 @@
+# Newest first. The first seven entries appear before expanding the list.
+- month: "2026-12"
+  text: 🎉🎉🎉 Two papers accepted to [ICLR](https://iclr.cc/), thanks to all co-authors!
+  text_zh: 🎉🎉🎉 两篇论文被 **[ICLR](https://iclr.cc/)** 录用，感谢所有合作者！
+
+- month: "2026-12"
+  text: 🎉🎉🎉 I released [Awesome-Code2Generation](https://github.com/boyuh/Awesome-Code2Generation), a collection of papers, benchmarks, datasets, and tools for code-driven image, video, and audio generation. The survey is coming soon!
+  text_zh: 🎉🎉🎉 我发布了 [Awesome-Code2Generation](https://github.com/boyuh/Awesome-Code2Generation)，汇集了用代码生成图像、视频和音频的相关论文、评测基准、数据集和工具。综述即将发布！
+
+- month: "2026-11"
+  text: 🎉🎉🎉 One paper accepted to TPAMI, thanks to all co-authors!
+  text_zh: 🎉🎉🎉 一篇论文被 **TPAMI** 录用，感谢所有合作者！
+
+- month: "2026-11"
+  text: 🎉🎉🎉 I released [Awesome-Jev](https://github.com/boyuh/Awesome-Jev), a curated list of papers and tools for Jev-style decision models. Follow and star ⭐ the repository. The survey is out now!
+  text_zh: 🎉🎉🎉 我发布了 [Awesome-Jev](https://github.com/boyuh/Awesome-Jev)，汇集了 Jev 类决策模型的相关论文和工具。欢迎关注并给仓库点星 ⭐。综述论文已同步发布！
+
+- month: "2026-10"
+  text: 🎉🎉🎉 I was selected for the China Association for Science and Technology Young Scientific and Technological Talent Development Program (Doctoral Students)!
+  text_zh: 🎉🎉🎉 入选**中国科协青年科技人才培育工程-博士生专项**！
+
+- month: "2026-06"
+  text: 🎉 Our team (MR-CAS) won the [1st place](https://varworkshop.github.io/challenges/) in [CVPR 2026 Competition for Fine-grained Video Understanding (AI Coach Challenge, Cooking Track)](https://varworkshop.github.io/)!
+  text_zh: 🎉 我们团队（MR-CAS）在 **CVPR 2026** 细粒度视频理解竞赛 [AI Coach 挑战赛](https://varworkshop.github.io/)烹饪赛道中获得[第一名](https://varworkshop.github.io/challenges/)！
+
+- month: "2026-05"
+  text: 🎉 Our team (MR-CAS) won the [1st place](https://www.codabench.org/competitions/2613/#/results-tab) in [CVPR 2026 Competition for Fine-grained Video Understanding (EgoVis HoloAssist Challenges, Mistake Detection Track)](https://egovis.github.io/cvpr26/)!
+  text_zh: 🎉 我们团队（MR-CAS）在 **CVPR 2026** 细粒度视频理解竞赛 [EgoVis HoloAssist 挑战赛](https://egovis.github.io/cvpr26/)错误检测赛道中获得[第一名](https://www.codabench.org/competitions/2613/#/results-tab)！
+
+- month: "2026-05"
+  text: 🎉 I have been recognized as an ICML 2026 Silver Reviewer!
+  text_zh: 🎉 获评 **ICML 2026 银牌审稿人**！
+
+- month: "2026-02"
+  text: 🎉 One paper accepted to [CVPR 2026](https://cvpr.thecvf.com/Conferences/2026), thanks to all co-authors!
+  text_zh: 🎉 一篇论文被 **[CVPR 2026](https://cvpr.thecvf.com/Conferences/2026)** 录用，感谢所有合作者！
+
+- month: "2026-01"
+  text: 🎉 I received the Director Excellence Award of [ICT, CAS](http://english.ict.cas.cn/)!
+  text_zh: 🎉 获得[中国科学院计算技术研究所](http://english.ict.cas.cn/)**所长优秀奖**！
+
+- month: "2025-09"
+  text: 🎉 One paper accepted to [NeurIPS 2025](https://neurips.cc/Conferences/2025), thanks to all co-authors!
+  text_zh: 🎉 一篇论文被 **[NeurIPS 2025](https://neurips.cc/Conferences/2025)** 录用，感谢所有合作者！
+
+- month: "2025-09"
+  text: 🎉 One paper accepted to TPAMI, thanks to all co-authors!
+  text_zh: 🎉 一篇论文被 **TPAMI** 录用，感谢所有合作者！
+
+- month: "2025-07"
+  text: 🎉 Our team won the [1st place](https://sites.google.com/view/datacv-iccv25/papers) in [ICCV 2025 Competition for High-Quality Face Dataset Generation (DataCV Challenge)](https://sites.google.com/view/datacv-iccv25/challenge), with one paper accepted by ICCV 2025 workshop!
+  text_zh: 🎉 我们团队在 **ICCV 2025** [DataCV 挑战赛](https://sites.google.com/view/datacv-iccv25/challenge)高质量人脸数据集生成赛道中获得[第一名](https://sites.google.com/view/datacv-iccv25/papers)，相关论文被该研讨会录用！
+
+- month: "2025-06"
+  text: 🎉 Our team (MR-CAS) won the [1st place](https://www.codabench.org/competitions/2613/#/results-tab) in [CVPR 2025 Competition for Fine-grained Video Understanding (EgoVis HoloAssist Challenges, Mistake Detection Track)](https://egovis.github.io/cvpr25/)!
+  text_zh: 🎉 我们团队（MR-CAS）在 **CVPR 2025** 细粒度视频理解竞赛 [EgoVis HoloAssist 挑战赛](https://egovis.github.io/cvpr25/)错误检测赛道中获得[第一名](https://www.codabench.org/competitions/2613/#/results-tab)！
+
+- month: "2024-09"
+  text: 🎉 One paper accepted to [NeurIPS 2024](https://neurips.cc/Conferences/2024), thanks to all co-authors!
+  text_zh: 🎉 一篇论文被 **[NeurIPS 2024](https://neurips.cc/Conferences/2024)** 录用，感谢所有合作者！
+
+- month: "2024-05"
+  text: 🎉 One paper accepted to [ICML 2024](https://icml.cc/Conferences/2024),  thanks to all co-authors!
+  text_zh: 🎉 一篇论文被 **[ICML 2024](https://icml.cc/Conferences/2024)** 录用，感谢所有合作者！
+
+- month: "2023-09"
+  text: 🎉 Start my journey in [VIPL](https://vipl.ict.ac.cn/en/index.html) research group of [ICT, CAS](http://english.ict.cas.cn/)!!
+  text_zh: 🎉 在[中国科学院计算技术研究所](http://english.ict.cas.cn/) [VIPL](https://vipl.ict.ac.cn/en/index.html) 研究组开启新的旅程！！
+
+- month: "2023-06"
+  text: 🎉 Happy graduation from [UESTC](https://en.uestc.edu.cn/)!!
+  text_zh: 🎉 从[电子科技大学](https://en.uestc.edu.cn/)毕业啦！！

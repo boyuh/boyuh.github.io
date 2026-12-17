@@ -81,6 +81,7 @@ exclude:
   - LICENSE
   - README
   - Rakefile
+  - run_server.sh
   - assets/js/_main.js
   - assets/js/plugins
   - assets/js/vendor

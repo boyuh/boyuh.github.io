@@ -1,0 +1,58 @@
+- title: EgoVis HoloAssist Challenges
+  title_zh: EgoVis HoloAssist 挑战赛
+  venue: CVPR 2026
+  place: 1st Place
+  place_zh: 第一名
+  track: Mistake Detection Track, Fine-grained Video Understanding
+  track_zh: 细粒度视频理解 · 错误检测赛道
+  team: Team MR-CAS
+  team_zh: MR-CAS 团队
+  members: [Boyu Han, Qianqian Xu, Shilong Bao, Zhiyong Yang, Ruochen Cui, Qingming Huang]
+  links:
+    Website: https://egovis.github.io/cvpr26/
+    Leaderboard: https://www.codabench.org/competitions/2613/#/results-tab
+    Technical Report: https://arxiv.org/pdf/2606.02120
+
+- title: AI Coach Challenge
+  title_zh: AI Coach 挑战赛
+  venue: CVPR 2026
+  place: 1st Place
+  place_zh: 第一名
+  track: Cooking Track, Fine-grained Video Understanding
+  track_zh: 细粒度视频理解 · 烹饪赛道
+  team: Team MR-CAS
+  team_zh: MR-CAS 团队
+  members: [Ruochen Cui, Yuhai Li, Shilong Bao, Boyu Han, Qianqian Xu, Qingming Huang]
+  links:
+    Website: https://varworkshop.github.io/
+    Leaderboard: https://varworkshop.github.io/challenges/
+
+- title: EgoVis HoloAssist Challenges
+  title_zh: EgoVis HoloAssist 挑战赛
+  venue: CVPR 2025
+  place: 1st Place
+  place_zh: 第一名
+  track: Mistake Detection Track, Fine-grained Video Understanding
+  track_zh: 细粒度视频理解 · 错误检测赛道
+  team: Team MR-CAS
+  team_zh: MR-CAS 团队
+  members: [Boyu Han, Qianqian Xu, Shilong Bao, Zhiyong Yang, Sicong Li, Qingming Huang]
+  links:
+    Website: https://egovis.github.io/cvpr25/
+    Leaderboard: https://www.codabench.org/competitions/2613/#/results-tab
+    Technical Report: https://arxiv.org/pdf/2509.12990
+
+- title: DataCV Challenges
+  title_zh: DataCV 挑战赛
+  venue: ICCV 2025
+  place: 1st Place
+  place_zh: 第一名
+  track: High-Quality Face Dataset Generation, Privacy Protection
+  track_zh: 高质量人脸数据集生成 · 隐私保护
+  team: Team
+  team_zh: 团队成员
+  members: [Feiran Li, Qianqian Xu, Shilong Bao, Boyu Han, Zhiyong Yang, Qingming Huang]
+  links:
+    Website: https://sites.google.com/view/datacv-iccv25/challenge
+    Leaderboard: https://sites.google.com/view/datacv-iccv25/papers
+    Technical Report & Workshop Paper: https://arxiv.org/pdf/2508.10672

@@ -1,31 +1,26 @@
-# main links links
+# Keep the existing section URLs for bookmarks and shared links.
 main:
-  - title: "About Me"
+  - title: About Me
+    title_zh: 简介
     url: "/#about-me"
-
-  - title: "News"
+  - title: News
+    title_zh: 动态
     url: "/#-news"
-
-  - title: "Publications"
+  - title: Publications
+    title_zh: 论文
     url: "/#-publications"
-  
-  - title: "Competitions"
+  - title: Competitions
+    title_zh: 竞赛
     url: "/#-competitions"
-
-  - title: "Academic Services"
+  - title: Academic Services
+    title_zh: 学术服务
     url: "/#-academic-services"
-
-  - title: "Invited Talks"
+  - title: Invited Talks
+    title_zh: 受邀报告
     url: "/#-invited-talks"
-
-  - title: "Honors and Awards"
+  - title: Honors and Awards
+    title_zh: 荣誉
     url: "/#-honors-and-awards"
-
-  - title: "Educations"
+  - title: Educations
+    title_zh: 教育经历
     url: "/#-educations"
-
-  # - title: "Invited Talks"
-  #   url: "/#-invited-talks"
-
-  # - title: "Internships"
-  #   url: "/#-internships"

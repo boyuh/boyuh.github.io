@@ -1,3 +1,5 @@
 _site/
+.sass-cache/
+vendor/preview/
 push.sh
 .DS_Store

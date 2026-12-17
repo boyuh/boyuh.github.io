@@ -1,0 +1,18 @@
+<div class="profile-bar" hidden>
+  <a href="#about-me" class="profile-home" aria-label="{{ t.home }}" title="{{ t.top }}">
+    <img src="{{ author.avatar | escape }}" width="44" height="44" alt="">
+    <strong>{{ page.title }}</strong>
+  </a>
+  <span class="profile-location" title="{{ location | escape }}">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5.1-8 12-8 12S4 15.1 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>
+    <span>{{ location }}</span>
+    <span>{{ location | split: '，' | last | split: ',' | first }}</span>
+  </span>
+  <span class="profile-bio">
+    <span>{{ bio }}</span>
+    <span title="{{ bio | escape }}">{{ t.short_bio }}</span>
+  </span>
+  <div class="profile-links">
+    {% include home/contacts.html %}
+  </div>
+</div>
