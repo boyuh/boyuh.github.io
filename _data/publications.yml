@@ -64,6 +64,15 @@
     Video: https://neurips.cc/virtual/2024/poster/94250
     Project: https://boyuh.github.io/project/AUCSeg/
 
+- title: "See More from Less: Sample-Efficient Generative Feedback for Fine-Grained Visual Understanding"
+  type: research
+  venue: ICLR 2027
+  venue_name: International Conference on Learning Representations (ICLR) 2027
+  authors: [Jiaxuan Zhang, Qianqian Xu, Peisong Wen, Boyu Han, Siran Dai, Yang Liu, Qingming Huang]
+  image: images/ICLR2027_SGF.png
+  links:
+    Paper: https://openreview.net/forum?id=ZMZN292Xwv
+
 - title: "ScaleTrojan: Uncovering Backdoor Vulnerability in Visual Autoregressive Text-to-Image Generation"
   type: research
   venue: ICLR 2027

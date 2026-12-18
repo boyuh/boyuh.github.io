@@ -11,8 +11,6 @@ en:
   email: Email
   scholar: Google Scholar
   news: News
-  show: Show all
-  collapse: Show less
   publications: Publications
   filter: Filter publications
   all: All
@@ -56,8 +54,6 @@ zh-CN:
   email: 邮箱
   scholar: 谷歌学术
   news: 最新动态
-  show: 展开全部
-  collapse: 收起
   publications: 论文
   filter: 按论文类型筛选
   all: 全部

@@ -108,22 +108,30 @@
   }
   window.addEventListener('scroll', highlightSection, { passive: true });
   window.addEventListener('resize', highlightSection);
-  // Expanding news and filtering papers also change the remaining scroll distance.
+  // Layout changes and paper filters affect the remaining scroll distance.
   if ('ResizeObserver' in window) new ResizeObserver(highlightSection).observe(document.body);
   highlightSection();
 
-  const more = document.querySelector('.more');
-  const olderNews = [...document.querySelectorAll('#news-list > li')].slice(7);
-  function expandNews(open) {
-    olderNews.forEach(item => { item.hidden = !open; });
-    more.setAttribute('aria-expanded', open);
-    more.querySelector('span').textContent = open ? more.dataset.collapse : more.dataset.show;
+  const news = document.getElementById('news-list');
+  function updateNewsEdges() {
+    const remaining = news.scrollHeight - news.clientHeight - news.scrollTop;
+    news.classList.toggle('more-above', news.scrollTop > 1);
+    news.classList.toggle('more-below', remaining > 1);
   }
-  if (olderNews.length) {
-    more.hidden = false;
-    expandNews(view.get('news') === 'all');
-    more.addEventListener('click', () => expandNews(more.getAttribute('aria-expanded') === 'false'));
+  function sizeNews() {
+    // Use the next entry's position so wrapped lines count in both languages.
+    const eighth = news.children[7];
+    if (eighth) news.style.setProperty('--news-height', eighth.offsetTop + 'px');
+    news.tabIndex = news.scrollHeight > news.clientHeight ? 0 : -1;
+    updateNewsEdges();
   }
+  news.addEventListener('scroll', updateNewsEdges, { passive: true });
+  if ('ResizeObserver' in window) {
+    const observer = new ResizeObserver(sizeNews);
+    observer.observe(news);
+    for (const item of news.children) observer.observe(item);
+  } else window.addEventListener('resize', sizeNews);
+  sizeNews();
 
   const filters = document.querySelector('.filters');
   const papers = document.querySelectorAll('.paper');
@@ -160,7 +168,6 @@
     target.search = '';
     const filter = filters.querySelector('[aria-pressed="true"]').dataset.filter;
     if (filter !== 'all') target.searchParams.set('papers', filter);
-    if (more.getAttribute('aria-expanded') === 'true') target.searchParams.set('news', 'all');
     language.href = target.href;
   });
 
