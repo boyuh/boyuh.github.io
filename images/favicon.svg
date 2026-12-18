@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Boyu Han</title>
+  <defs>
+    <linearGradient id="surface" x2=".35" y2="1">
+      <stop stop-color="#3b3d41"/>
+      <stop offset="1" stop-color="#101012"/>
+    </linearGradient>
+  </defs>
+  <style>
+    @media (prefers-color-scheme: dark) {
+      #surface stop:first-child { stop-color: #fff; }
+      #surface stop:last-child { stop-color: #e2e5ea; }
+      #monogram { stroke: #111113; }
+    }
+  </style>
+  <path fill="url(#surface)" d="M32 0C45.7 0 52.4 0 58.2 5.8S64 18.3 64 32 64 52.4 58.2 58.2 45.7 64 32 64 11.6 64 5.8 58.2 0 45.7 0 32 0 11.6 5.8 5.8 18.3 0 32 0Z"/>
+  <path id="monogram" transform="rotate(-5 32 32)" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"
+        d="M14 50 30 13M49 13C43 23 30 49 34 51Q37 53 45 43M10 38C22 32 39 29 54 28"/>
+</svg>

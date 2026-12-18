@@ -14,8 +14,7 @@
     <meta property="og:image" content="{{ site.author.avatar | absolute_url }}">
     <link rel="alternate" hreflang="en" href="{{ '/' | absolute_url }}">
     <link rel="alternate" hreflang="zh-CN" href="{{ '/zh.html' | absolute_url }}">
-    <link rel="icon" href="images/favicon-32x32.png">
-    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+    {% include head/icons.html %}
     <script>
       try {
         const choice = localStorage.getItem('appearance');
