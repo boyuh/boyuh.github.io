@@ -1,0 +1,48 @@
+name: Update visitor statistics
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 3,15 * * *'
+  push:
+    branches: [master]
+    paths:
+      - '_data/visitors.json'
+      - '.github/scripts/visitors.py'
+      - '.github/workflows/visitors.yml'
+
+permissions:
+  contents: write
+
+concurrency: visitor-stats
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update the statistics branch
+        shell: bash
+        run: |
+          snapshot="$RUNNER_TEMP/visitors.json"
+          existing=false
+          if git ls-remote --exit-code --heads origin visitor-stats >/dev/null; then
+            git fetch --depth=1 origin refs/heads/visitor-stats
+            git show FETCH_HEAD:visitors.json > "$snapshot"
+            existing=true
+          elif [ "$?" -ne 2 ]; then
+            exit 1
+          fi
+          python3 .github/scripts/visitors.py "$snapshot"
+          if [ "$existing" = true ]; then
+            git switch --detach FETCH_HEAD
+          else
+            git switch --orphan visitor-stats
+          fi
+          cp "$snapshot" visitors.json
+          git add -- visitors.json
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m 'Update visitor totals'
+          git push origin HEAD:refs/heads/visitor-stats

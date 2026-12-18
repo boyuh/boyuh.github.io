@@ -31,6 +31,15 @@ en:
   watch: Video
   awards: Honors and Awards
   education: Educations
+  visitor_map: Visitor distribution
+  total_visitors: Total visitors
+  countries: Countries & regions
+  region: Country or region
+  visitors: visitors
+  visitor: visitor
+  pending: No locations recorded yet
+  unavailable: Statistics temporarily unavailable
+  visitor_privacy: Visitor privacy
   top: Back to top
 
 zh-CN:
@@ -68,6 +77,15 @@ zh-CN:
   watch: 观看视频
   awards: 荣誉与奖励
   education: 教育经历
+  visitor_map: 访客分布
+  total_visitors: 累计访客人次
+  countries: 国家和地区
+  region: 国家或地区
+  visitors: 人次
+  visitor: 人次
+  pending: 暂无访客地区记录
+  unavailable: 访客统计暂时不可用
+  visitor_privacy: 访客隐私
   top: 返回顶部
   resources:
     Paper: 论文

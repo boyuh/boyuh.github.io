@@ -153,6 +153,10 @@
   language.addEventListener('click', () => {
     const target = new URL(language.href);
     target.hash = current === links[0] ? '' : current.hash;
+    const visitors = document.getElementById('visitors');
+    if (visitors && !visitors.hidden && visitors.getBoundingClientRect().bottom <= window.innerHeight + 1) {
+      target.hash = 'visitors';
+    }
     target.search = '';
     const filter = filters.querySelector('[aria-pressed="true"]').dataset.filter;
     if (filter !== 'all') target.searchParams.set('papers', filter);

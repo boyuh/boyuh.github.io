@@ -52,6 +52,14 @@ AcadHomepage
 1. 将你的主页内容添加到 [_pages/about.md](../_pages/about.md).
 1. 你的主页将会被部署到`https://USERNAME.github.io`.
 
+## 访客地图
+
+中英文主页共用一个 [Stats4U 隐形计数器](https://www.stats4u.net/en/invisible-counter)。`_data/visitors.json` 中的 `counter` 是公开编号，`since` 是启用日期，`host` 是正式域名。复制站点时请更换这三项和 `_config.yml` 中的 `repository`。管理链接含私密令牌，请在仓库外保存。
+
+只有正式域名的 HTTPS 页面会计数。本地预览可读取汇总，访客按天去重，跨日回访会再次计入。地图采用 Natural Earth 底图，蓝点表示国家或地区，位置不代表访客的具体地址。
+
+GitHub Actions 中的 `Update visitor statistics` 每天两次将汇总写入独立的 `visitor-stats` 分支，也可手动运行。首次发布后请检查运行结果。保留该分支的历史数据，避免超过 Stats4U 的 400 天查询期限后丢失早期统计。遇到数据缺失时，任务会保留上一次的结果。
+
 ## 本地调试
 
 1. 使用`git clone`将本项目克隆到本地。

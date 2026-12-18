@@ -1,0 +1,26 @@
+{% assign stats = site.data.visitors %}
+<section id="visitors" class="wrap" aria-label="{{ t.visitor_map }}" hidden
+         data-counter="{{ stats.counter }}" data-host="{{ stats.host | escape }}"
+         data-since="{{ stats.since }}" data-repo="{{ site.repository | escape }}">
+  <div class="visitor-summary">
+    <dl>
+      <div><dt>{{ t.total_visitors }}</dt><dd id="visitor-total">—</dd></div>
+      <div><dt>{{ t.countries }}</dt><dd id="visitor-countries">—</dd></div>
+    </dl>
+    <figure class="visitor-map">
+      <div class="visitor-world" role="group" aria-label="{{ t.visitor_map }}">
+        <img src="images/visitor-map.svg" width="1000" height="484" alt="" loading="lazy" decoding="async">
+      </div>
+      <figcaption>
+        <span class="visitor-pending" data-empty="{{ t.pending }}" data-error="{{ t.unavailable }}"></span>
+        <label hidden>
+          <span></span>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6"/></svg>
+          <select id="visitor-region" aria-label="{{ t.region }}"></select>
+        </label>
+        <output for="visitor-region" data-one="{{ t.visitor }}" data-many="{{ t.visitors }}"></output>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+<script defer src="assets/js/visitors.js"></script>

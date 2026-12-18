@@ -79,12 +79,28 @@
       {% include home/publications.html %}
       {% include home/competitions.html %}
       {% include home/cv.html %}
+      {% if site.data.visitors.counter and site.data.visitors.counter != '' %}
+        {% include home/visitors.html %}
+      {% endif %}
     </main>
 
     <footer>
       <div class="wrap">
         <span>&copy; 2023–{{ site.time | date: '%Y' }} {{ page.title }}</span>
         <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
+        {% if site.data.visitors.counter and site.data.visitors.counter != '' %}
+        <details class="visitor-privacy">
+          <summary aria-label="{{ t.visitor_privacy }}">
+            <span>{{ t.visitor_privacy }}</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.5"/></svg>
+          </summary>
+          {% if zh %}
+          <p>本站使用 <a href="https://www.stats4u.net/en/privacy">Stats4U</a> 统计访客。它根据 IP 地址估算地区，并结合浏览器信息按天去重，不使用 Cookie。跨日回访会再次计入。地图只展示汇总数据。</p>
+          {% else %}
+          <p>This site uses <a href="https://www.stats4u.net/en/privacy">Stats4U</a> to estimate location from your IP address and count visitors once per day using browser information, without cookies. Returning on another day counts again. The map shows aggregate figures only.</p>
+          {% endif %}
+        </details>
+        {% endif %}
       </div>
     </footer>
     {% if site.google_analytics_id %}{% include analytics.html %}{% endif %}
