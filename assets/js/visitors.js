@@ -55,7 +55,7 @@ layout: null
     const format = new Intl.NumberFormat(lang);
     const share = new Intl.NumberFormat(lang, { style: 'percent', maximumFractionDigits: 1 });
     const regions = Object.entries(countries)
-      .filter(([code, count]) => positions[code] && Number.isSafeInteger(count) && count > 0)
+      .filter(([code, count]) => Array.isArray(positions[code]) && Number.isSafeInteger(count) && count > 0 && count <= total)
       .sort((a, b) => b[1] - a[1]);
     section.querySelector('#visitor-total').textContent = format.format(total);
     section.querySelector('#visitor-countries').textContent = format.format(regions.length);
@@ -64,38 +64,98 @@ layout: null
       return;
     }
 
-    const select = section.querySelector('select');
-    const label = section.querySelector('label');
-    const output = section.querySelector('output');
-    const dots = new Map();
-    function choose(code) {
-      const count = countries[code];
-      world.querySelector('.selected')?.classList.remove('selected');
-      select.value = code;
-      dots.get(code).classList.add('selected');
-      label.querySelector('span').textContent = select.selectedOptions[0].text;
-      const unit = count === 1 ? output.dataset.one : output.dataset.many;
-      output.textContent = `${format.format(count)} ${unit} · ${share.format(count / total)}`;
-    }
-
-    for (const [code, count] of regions) {
+    const tip = world.querySelector('.visitor-tip');
+    const dots = regions.map(([code, count], index) => {
       const [x, y] = positions[code];
-      select.add(new Option(names?.of(code) || code, code));
-      // The native picker also reaches overlapping dots without adding hundreds of tab stops.
-      const dot = document.createElement('span');
-      dot.setAttribute('aria-hidden', 'true');
+      const name = names?.of(code) || code;
+      const unit = count === 1 ? tip.dataset.one : tip.dataset.many;
+      const details = `${format.format(count)} ${unit} \u00b7 ${share.format(count / total)}`;
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'visitor-dot';
+      dot.tabIndex = index === 0 ? 0 : -1;
+      dot.setAttribute('aria-label', `${name}, ${details}`);
       dot.style.left = x + '%';
       dot.style.top = y + '%';
       dot.style.setProperty('--diameter', (4 + 12 * Math.sqrt(count / regions[0][1])) + 'px');
-      dot.addEventListener('pointerenter', () => choose(code));
-      dot.addEventListener('click', () => choose(code));
-      dots.set(code, dot);
+      dot.addEventListener('focus', () => {
+        if (dot.matches(':focus-visible')) show(dots[index]);
+      });
+      dot.addEventListener('blur', hide);
       world.append(dot);
+      return { dot, x, y, name, details };
+    });
+
+    let active;
+    function hide() {
+      active?.dot.classList.remove('selected');
+      active = null;
+      tip.hidden = true;
     }
-    select.addEventListener('change', () => choose(select.value));
-    pending.hidden = true;
-    label.hidden = false;
-    choose(regions[0][0]);
+
+    function show(point) {
+      if (point === active) return;
+      hide();
+      if (!point) return;
+      active = point;
+      point.dot.classList.add('selected');
+      tip.querySelector('strong').textContent = point.name;
+      tip.querySelector('small').textContent = point.details;
+      tip.hidden = false;
+      const width = tip.offsetWidth;
+      const left = point.dot.offsetLeft - width / 2;
+      tip.style.left = Math.max(0, Math.min(left, world.clientWidth - width)) + 'px';
+      tip.style.top = point.y + '%';
+      tip.classList.toggle('below', point.dot.offsetTop < tip.offsetHeight + 18);
+    }
+
+    // Choose by distance so overlapping hit areas don't obscure nearby countries.
+    function pointAt(event) {
+      const rect = world.getBoundingClientRect();
+      let nearest = null;
+      let distance = event.pointerType === 'touch' ? 20 : 12;
+      for (const point of dots) {
+        const dx = event.clientX - rect.left - rect.width * point.x / 100;
+        const dy = event.clientY - rect.top - rect.height * point.y / 100;
+        const d = Math.hypot(dx, dy);
+        if (d < distance) {
+          distance = d;
+          nearest = point;
+        }
+      }
+      show(nearest);
+    }
+
+    world.addEventListener('pointermove', event => {
+      if (event.pointerType !== 'touch') pointAt(event);
+    });
+    world.addEventListener('pointerleave', event => {
+      if (event.pointerType !== 'touch') hide();
+    });
+    // Touch browsers may snap a click to an overlapping button. Keep the precise tap position.
+    let tap;
+    world.addEventListener('pointerup', event => {
+      tap = event.pointerType === 'touch' ? event : null;
+    });
+    world.addEventListener('click', event => {
+      if (event.detail === 0) show(dots.find(point => point.dot === event.target));
+      else pointAt(tap || event);
+      tap = null;
+    });
+    world.addEventListener('keydown', event => {
+      const step = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[event.key];
+      if (!step) return;
+      event.preventDefault();
+      const index = dots.findIndex(point => point.dot === event.target);
+      const next = dots[(index + step + dots.length) % dots.length];
+      world.querySelector('[tabindex="0"]').tabIndex = -1;
+      next.dot.tabIndex = 0;
+      next.dot.focus({ preventScroll: true });
+      show(next);
+    });
+    document.addEventListener('pointerdown', event => { if (!world.contains(event.target)) hide(); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') hide(); });
+    window.addEventListener('resize', hide);
   }
 
   section.hidden = false;

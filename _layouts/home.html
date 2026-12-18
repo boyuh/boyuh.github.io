@@ -1,4 +1,5 @@
 {% assign t = site.data.home[page.lang] %}
+{% assign asset_version = site.time | date: '%s' %}
 {% assign author = site.author %}
 {% assign bio = t.bio | default: author.bio %}
 {% assign location = t.location | default: author.location %}
@@ -21,8 +22,8 @@
         if (choice === 'light' || choice === 'dark') document.documentElement.dataset.appearance = choice;
       } catch (_) {}
     </script>
-    <link rel="stylesheet" href="assets/css/home.css">
-    <script defer src="assets/js/home.js"></script>
+    <link rel="stylesheet" href="assets/css/home.css?v={{ asset_version }}">
+    <script defer src="assets/js/home.js?v={{ asset_version }}"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">{{ t.skip }}</a>
@@ -92,7 +93,7 @@
         <details class="visitor-privacy">
           <summary aria-label="{{ t.visitor_privacy }}">
             <span>{{ t.visitor_privacy }}</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.5"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.5"/></svg>
           </summary>
           {% if zh %}
           <p>本站使用 <a href="https://www.stats4u.net/en/privacy">Stats4U</a> 统计访客。它根据 IP 地址估算地区，并结合浏览器信息按天去重，不使用 Cookie。跨日回访会再次计入。地图只展示汇总数据。</p>
