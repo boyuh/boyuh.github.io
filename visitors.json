@@ -3,18 +3,17 @@
   "countries": {
     "CN": 3,
     "GB": 1,
-    "HK": 1,
+    "HK": 2,
     "JP": 2,
-    "US": 7
+    "US": 8
   },
   "recent": {
     "countries": {
       "HK": 1,
-      "JP": 1,
-      "US": 4
+      "US": 3
     },
-    "from": "2026-12-19",
-    "total": 6
+    "from": "2026-12-20",
+    "total": 4
   },
-  "total": 14
+  "total": 16
 }
