@@ -33,6 +33,8 @@
   }
 
   const nav = document.querySelector('#site-nav');
+  const lens = nav.querySelector('.nav-lens');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const progress = nav.querySelector('.reading-progress');
   const panel = document.getElementById('page-menu');
   const menu = document.querySelector('.menu-toggle');
@@ -42,11 +44,8 @@
   const sections = links.map(link => document.getElementById(link.hash.slice(1)));
   let current;
 
-  const reflections = window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)');
-  panel.addEventListener('pointermove', event => {
-    if (!reflections.matches) return;
-    const rect = panel.getBoundingClientRect();
-    panel.style.setProperty('--light', `${event.clientX - rect.left}px ${event.clientY - rect.top}px`);
+  links.forEach((link, index) => {
+    link.addEventListener('pointerenter', () => nav.style.setProperty('--hover', index));
   });
 
   const setMenu = open => {
@@ -83,34 +82,111 @@
   const contacts = document.querySelector('.intro .contacts');
   profileBar.hidden = false;
 
-  function highlightSection() {
-    const visibleTop = header.offsetHeight;
-    const pin = Math.max(identity.getBoundingClientRect().bottom, contacts.getBoundingClientRect().bottom) <= visibleTop;
-    const distance = Math.max(1, root.scrollHeight - window.innerHeight);
-    const atEnd = window.scrollY >= distance - 2;
-    let active = links[0];
-    sections.forEach((section, i) => {
-      if (atEnd || section.getBoundingClientRect().top <= visibleTop + 32) active = links[i];
-    });
+  // Cache document coordinates. Only a layout change (including paper filtering)
+  // needs to measure the sections again.
+  let starts, pinAt, distance;
+  function measureNavigation() {
+    const offset = window.scrollY - header.offsetHeight;
+    pinAt = Math.max(identity.getBoundingClientRect().bottom, contacts.getBoundingClientRect().bottom) + offset;
+    distance = Math.max(1, root.scrollHeight - window.innerHeight);
+    starts = sections.map(section => Math.min(section.getBoundingClientRect().top + offset, distance) - 32);
+    queueNavigation();
+  }
+
+  let frame = 0, destination = null, idleTimer;
+  function queueNavigation() {
+    if (!frame) frame = requestAnimationFrame(updateNavigation);
+  }
+  function updateNavigation(now) {
+    frame = 0;
+    const y = window.scrollY;
+    const pin = y >= pinAt;
     header.classList.toggle('pinned', pin);
-    if (progress && pin) progress.style.strokeDashoffset = atEnd ? 0 : 100 * (1 - window.scrollY / distance);
-    // Reuse the same controls in the mobile menu when the contact links take their place.
+    if (progress && pin) progress.style.strokeDashoffset = Math.max(0, 100 * (1 - y / distance)).toFixed(1);
     const inMenu = phone.matches && pin;
     if (inMenu !== panel.contains(preferences)) {
       if (inMenu) panel.append(preferences);
       else menu.before(preferences);
     }
-    if (active === current) return;
+
+    let index = destination;
+    if (index === null) {
+      index = starts.length - 1;
+      while (index > 0 && y < starts[index]) index--;
+    }
+    if (links[index] === current) return;
     if (current) current.removeAttribute('aria-current');
-    active.setAttribute('aria-current', 'location');
-    nav.style.setProperty('--active', links.indexOf(active));
-    current = active;
+    else position = index;
+    current = links[index];
+    current.setAttribute('aria-current', 'location');
+    target = index;
+    if (lastFrame === null) slideLens(now);
   }
-  window.addEventListener('scroll', highlightSection, { passive: true });
-  window.addEventListener('resize', highlightSection);
-  // Layout changes and paper filters affect the remaining scroll distance.
-  if ('ResizeObserver' in window) new ResizeObserver(highlightSection).observe(document.body);
-  highlightSection();
+
+  // A critically damped spring keeps its velocity when the target changes.
+  // Position is in rows, time in seconds, independent of the display refresh rate.
+  let target = 0, position = 0, velocity = 0, lastFrame = null;
+  function slideLens(now) {
+    const dt = lastFrame === null ? 0 : (now - lastFrame) / 1000;
+    const rate = 28;
+    const decay = Math.exp(-rate * dt);
+    const change = (velocity + rate * (position - target)) * dt;
+    position = target + (position - target + change) * decay;
+    velocity = (velocity - rate * change) * decay;
+    if (reduceMotion.matches || (Math.abs(position - target) < .001 && Math.abs(velocity) < .03)) {
+      position = target;
+      velocity = 0;
+      lastFrame = null;
+    } else {
+      lastFrame = now;
+      requestAnimationFrame(slideLens);
+    }
+    lens.style.transform = `translate3d(0,${position * 100}%,0)`;
+    if (lens.hidden) lens.hidden = false;
+  }
+
+  // Keep native anchor scrolling and history. A jump highlights its destination
+  // directly until scrolling settles or the reader takes over.
+  function releaseDestination() {
+    if (destination === null) return;
+    clearTimeout(idleTimer);
+    destination = null;
+    queueNavigation();
+  }
+  function onScroll() {
+    if (destination !== null) {
+      clearTimeout(idleTimer);
+      idleTimer = setTimeout(releaseDestination, 140);
+    }
+    queueNavigation();
+  }
+  header.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const anchor = event.target.closest('a[href^="#"]');
+    if (!anchor) return;
+    const index = links.findIndex(link => link.hash === anchor.hash);
+    if (index < 0) return;
+    destination = index;
+    onScroll();
+  });
+  function interruptJump(event) {
+    if (destination === null) return;
+    if (event.type === 'keydown' && !['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key)) return;
+    if (event.type === 'pointerdown' && event.target.closest('a[href^="#"]')) return;
+    // Some browsers keep animating the old anchor even after a wheel event.
+    window.scrollTo({ top: window.scrollY, behavior: 'instant' });
+    releaseDestination();
+  }
+  for (const type of ['wheel', 'pointerdown', 'keydown']) {
+    window.addEventListener(type, interruptJump, { passive: true });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', measureNavigation);
+  if ('ResizeObserver' in window) {
+    const observer = new ResizeObserver(measureNavigation);
+    for (const element of [document.body, header, identity, contacts, ...sections]) observer.observe(element);
+  }
+  measureNavigation();
 
   const news = document.getElementById('news-list');
   function updateNewsEdges() {

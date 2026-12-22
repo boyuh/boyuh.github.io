@@ -1,4 +1,12 @@
-<svg viewBox="0 0 159 53" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<svg viewBox="0 0 159 53" fill="none" stroke="url(#signature-ink) currentColor" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <defs>
+    <linearGradient id="signature-ink" gradientUnits="userSpaceOnUse" x2="159">
+      <stop stop-color="var(--azure)"/>
+      <stop offset=".34" stop-color="var(--iris)"/>
+      <stop offset=".66" stop-color="var(--orchid)"/>
+      <stop offset="1" stop-color="var(--rose)"/>
+    </linearGradient>
+  </defs>
   <g transform="rotate(-5 80 27)">
     <path d="M19 10C17 18 10 34 5 40M3 18C10 8 25 2 32 5C41 10 23 20 13 22C34 17 37 28 20 36C12 40 5 39 6 36C7 34 12 32 17 32"/>
     <path d="M40 23C34 21 27 36 33 36C38 36 45 24 42 23C39 22 38 31 49 25C43 36 46 42 58 24C52 39 43 55 39 47C36 41 55 36 65 25C58 39 63 37 74 24C65 42 81 31 86 27"/>

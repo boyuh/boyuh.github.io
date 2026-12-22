@@ -1,0 +1,69 @@
+<button type="button" class="welcome" hidden aria-label="{% if zh %}跳过开场动画{% else %}Skip introduction{% endif %}">
+  <span class="greeting" aria-hidden="true">
+    <svg viewBox="0 0 316 180" fill="none" stroke="url(#hello-ink)">
+      <title>Hello,</title>
+      <defs>
+        <linearGradient id="hello-ink" gradientUnits="userSpaceOnUse" x2="316">
+          <stop stop-color="var(--azure)"/>
+          <stop offset="1" stop-color="var(--iris)"/>
+        </linearGradient>
+      </defs>
+      <path pathLength="1" style="--pen: 955ms 50ms" d="M11 49C21 20 65 1 55 30L23 116
+        C37 78 37 77 72 69C108 61 129 8 111 16C98 22 67 115 82 115
+        C91 115 100 98 111 94C141 86 153 67 137 67C118 67 91 116 123 116
+        C158 116 216 15 196 15C178 15 135 116 164 116
+        C192 116 254 15 234 15C216 15 172 116 203 116
+        C222 116 238 68 260 68C242 65 214 116 238 116
+        C257 116 276 67 263 68C254 69 253 96 289 76"/>
+      <path pathLength="1" style="--pen: 60ms 1005ms" d="M302 108Q302 120 288 132"/>
+    </svg>
+    <svg viewBox="0 0 648 180" fill="none" stroke="url(#boyu-ink)">
+      <title>I am Boyu.</title>
+      <defs>
+        <linearGradient id="boyu-ink" gradientUnits="userSpaceOnUse" x2="648">
+          <stop stop-color="var(--iris)"/>
+          <stop offset=".48" stop-color="var(--orchid)"/>
+          <stop offset="1" stop-color="var(--rose)"/>
+        </linearGradient>
+      </defs>
+      <path pathLength="1" style="--pen: 60ms 1110ms" d="M12 40Q28 23 82 17"/>
+      <path pathLength="1" style="--pen: 80ms 1170ms" d="M58 22C53 43 34 93 20 112"/>
+      <path pathLength="1" style="--pen: 50ms 1250ms" d="M8 117Q27 108 65 114"/>
+      <path pathLength="1" style="--pen: 330ms 1310ms" d="M148 78C150 56 118 71 109 97C98 128 125 118 152 68C126 130 147 126 176 70L160 114C172 93 192 67 202 68C213 69 190 108 190 114C203 91 222 68 232 68C248 68 194 162 280 84"/>
+      <path pathLength="1" style="--pen: 80ms 1680ms" d="M353 30Q340 74 322 114"/>
+      <path pathLength="1" style="--pen: 260ms 1760ms" d="M315 49C330 15 409 1 403 32C399 51 352 67 343 67C408 55 400 93 357 110C314 126 297 102 348 96"/>
+      <path pathLength="1" style="--pen: 120ms 2020ms" d="M431 69C410 60 382 116 406 116C425 116 445 67 431 68C421 69 426 99 461 70"/>
+      <path pathLength="1" style="--pen: 205ms 2140ms" d="M461 70C431 137 466 123 497 68C478 122 454 174 432 164C411 151 491 127 529 69"/>
+      <path pathLength="1" style="--pen: 135ms 2340ms" d="M529 69C500 134 532 126 565 68C536 136 573 119 609 85"/>
+      <path pathLength="1" style="--pen: 45ms 2490ms" stroke-width="13" d="M629 111l1 -1"/>
+    </svg>
+  </span>
+  <span class="skip-intro">{% if zh %}跳过{% else %}Skip{% endif %} →</span>
+</button>
+<script>
+  (() => {
+    const welcome = document.querySelector('.welcome');
+    if (location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    try {
+      if (sessionStorage.getItem('boyu-intro')) return;
+      sessionStorage.setItem('boyu-intro', 'seen');
+    } catch (_) { /* Storage may be disabled. */ }
+
+    const finish = () => {
+      welcome.remove();
+      window.removeEventListener('keydown', finish);
+      window.removeEventListener('wheel', finish);
+      window.removeEventListener('touchmove', finish);
+      window.removeEventListener('pagehide', finish);
+    };
+    welcome.addEventListener('click', finish);
+    welcome.addEventListener('animationend', event => {
+      if (event.target === welcome) finish();
+    });
+    window.addEventListener('keydown', finish);
+    window.addEventListener('wheel', finish, { passive: true });
+    window.addEventListener('touchmove', finish, { passive: true });
+    window.addEventListener('pagehide', finish);
+    welcome.hidden = false;
+  })();
+</script>
