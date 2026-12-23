@@ -1,19 +1,20 @@
 {
   "counter": "5879142476",
   "countries": {
-    "CN": 3,
+    "CN": 4,
     "GB": 1,
     "HK": 2,
-    "JP": 4,
+    "JP": 5,
     "US": 12
   },
   "recent": {
     "countries": {
-      "JP": 2,
+      "CN": 1,
+      "JP": 3,
       "US": 4
     },
     "from": "2026-12-22",
-    "total": 6
+    "total": 8
   },
-  "total": 22
+  "total": 24
 }
