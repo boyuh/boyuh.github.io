@@ -28,6 +28,9 @@
   --haze: .13;
   --photo: #b4aec7;
   --action: linear-gradient(115deg, #85dcea, #b1afff 48%, #ebb4e5);
+  --rim-track: linear-gradient(110deg, #284467, #473570, #653457);
+  --rim-blue: #6ef6ff, #29caff 32%, #707dff 65%, transparent;
+  --rim-pink: #ffbde8, #ff67b3 32%, #ce72ff 65%, transparent;
 }
 
 :root {
@@ -51,6 +54,9 @@
   --haze: .105;
   --photo: #eeeaf6;
   --action: linear-gradient(115deg, #1665d7, #6848d7 48%, #ae349b);
+  --rim-track: linear-gradient(110deg, #c3dbfa, #d2c7fa, #f1cce6);
+  --rim-blue: #13c8fa, #147eff 32%, #674dfa 65%, transparent;
+  --rim-pink: #ff7094, #f23781 32%, #af42f5 65%, transparent;
   --top: 68px;
   --glass: rgba(249, 248, 253, .66);
   --highlight: rgba(255, 255, 255, .98);
@@ -634,6 +640,58 @@ button > svg, .language svg, .contacts svg, .profile-bar svg, #site-nav svg, .re
   font-size: 13px;
   line-height: 1.3;
   margin-bottom: 10px;
+}
+.paper.featured .venue {
+  background: var(--action) border-box;
+  color: var(--bg);
+  gap: 7px;
+}
+.paper.featured .venue::before {
+  content: "";
+  width: 9px;
+  height: 12px;
+  border-radius: 1.5px;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%);
+}
+.paper.featured { isolation: isolate; }
+.paper.featured .figure {
+  overflow: visible;
+  box-shadow: none;
+}
+.figure-rim {
+  position: absolute;
+  inset: -2px;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: 19px;
+  background: var(--spectrum);
+}
+// Only the two pixels between the white thumbnail and the outer radius are visible.
+@keyframes trace-figure { to { offset-distance: 100%; } }
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (offset-path: inset(0 round 19px)) {
+    .figure-rim { background: var(--rim-track); }
+    .figure-rim::before, .figure-rim::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 64%;
+      aspect-ratio: 1;
+      offset-path: inset(0 round 19px);
+      offset-rotate: 0deg;
+      animation: trace-figure 8s linear infinite;
+    }
+    .figure-rim::before {
+      background: radial-gradient(closest-side, var(--rim-blue));
+    }
+    .figure-rim::after {
+      background: radial-gradient(closest-side, var(--rim-pink));
+      animation-delay: -4s;
+    }
+  }
 }
 .authors, .citation, .description {
   color: var(--muted);

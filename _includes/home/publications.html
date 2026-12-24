@@ -21,10 +21,11 @@
           {% assign venue = paper.venue_zh | default: venue %}
           {% assign description = paper.description_zh | default: description %}
         {% endif %}
-        <article class="paper" data-kind="{{ paper.type }}"{% unless anchored_types contains paper.type %} id="{{ paper.type }}-papers"{% endunless %}>
+        <article class="paper{% if paper.featured %} featured{% endif %}" data-kind="{{ paper.type }}"{% unless anchored_types contains paper.type %} id="{{ paper.type }}-papers"{% endunless %}>
           {% assign anchored_types = anchored_types | push: paper.type %}
           {% if paper.image %}
           <a class="figure" href="{{ paper.image | escape }}" aria-label="{{ t.enlarge }} {{ title | escape }}">
+            {% if paper.featured %}<span class="figure-rim" aria-hidden="true"></span>{% endif %}
             <img src="{{ paper.image | escape }}" alt="{{ t.figure }} {{ title | escape }}" loading="lazy" decoding="async">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5M7.5 10.5h6m-3-3v6"/></svg>
           </a>
